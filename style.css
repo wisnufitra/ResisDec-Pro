@@ -1,0 +1,82 @@
+:root {
+    --bg-dark: #0f172a;
+    --bg-panel: #1e293b;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent: #38bdf8;
+    
+    /* Warna Resistor Standar */
+    --c-black: #000000;
+    --c-brown: #593110;
+    --c-red: #dc2626;
+    --c-orange: #ea580c;
+    --c-yellow: #facc15;
+    --c-green: #16a34a;
+    --c-blue: #2563eb;
+    --c-violet: #7c3aed;
+    --c-gray: #4b5563;
+    --c-white: #ffffff;
+    --c-gold: #eab308;
+    --c-silver: #cbd5e1;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+body { background-color: var(--bg-dark); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; }
+
+/* NAVBAR */
+nav { display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; background: var(--bg-panel); border-bottom: 1px solid #334155; }
+.logo { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 1.2rem; display: flex; align-items: center; gap: 10px; }
+.logo span { color: var(--accent); background: rgba(56, 189, 248, 0.1); padding: 2px 6px; border-radius: 4px; font-size: 0.8rem; }
+.tech-badge { font-size: 0.8rem; color: var(--text-muted); border: 1px solid #334155; padding: 4px 10px; border-radius: 20px; }
+
+/* DISPLAY AREA */
+.display-area { text-align: center; padding: 40px 20px; background: linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-panel) 100%); }
+
+.result-box h1 { font-family: 'JetBrains Mono', monospace; font-size: 3.5rem; color: var(--text-main); margin: 10px 0; text-shadow: 0 0 20px rgba(56, 189, 248, 0.3); }
+.label { color: var(--text-muted); font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase; }
+.details { display: flex; gap: 15px; justify-content: center; font-family: 'JetBrains Mono', monospace; color: var(--text-muted); font-size: 1.1rem; }
+
+/* VISUAL RESISTOR */
+.resistor-container { margin: 40px auto; height: 120px; display: flex; align-items: center; justify-content: center; max-width: 600px; position: relative; }
+.wire { height: 8px; width: 100px; background: #94a3b8; }
+.resistor-body {
+    flex: 1; height: 100%; background: #e2e0c8; /* Warna keramik resistor */
+    border-radius: 60px;
+    display: flex; align-items: center; justify-content: space-evenly;
+    padding: 0 40px;
+    position: relative;
+    box-shadow: inset 0 -15px 20px rgba(0,0,0,0.2), 0 10px 30px rgba(0,0,0,0.3);
+    z-index: 2;
+    overflow: hidden;
+}
+
+.band { width: 15px; height: 100%; transition: background 0.3s ease; }
+.gap { flex: 0.5; } /* Jarak pemisah antara nilai dan toleransi */
+
+/* CONTROL PANEL */
+.control-panel { background: var(--bg-panel); padding: 30px 5%; flex: 1; border-top: 1px solid #334155; }
+
+.mode-selector { display: flex; justify-content: center; gap: 10px; margin-bottom: 30px; }
+.mode-btn { background: transparent; border: 1px solid #475569; color: var(--text-muted); padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.2s; }
+.mode-btn.active, .mode-btn:hover { background: var(--accent); color: var(--bg-dark); border-color: var(--accent); }
+
+.color-grids { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+.col-group { background: #0f172a; padding: 15px; border-radius: 12px; border: 1px solid #334155; min-width: 140px; text-align: center; }
+.col-group label { display: block; margin-bottom: 10px; font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
+
+.palette { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.color-btn { width: 30px; height: 30px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; transition: transform 0.1s; }
+.color-btn:hover { transform: scale(1.1); }
+.color-btn.selected { border-color: white; box-shadow: 0 0 10px rgba(255,255,255,0.5); transform: scale(1.2); }
+
+/* UTILS */
+.hidden { display: none !important; }
+footer { text-align: center; padding: 20px; font-size: 0.8rem; color: #475569; background: var(--bg-dark); }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .result-box h1 { font-size: 2.5rem; }
+    .color-grids { flex-direction: column; }
+    .palette { display: flex; flex-wrap: wrap; justify-content: center; }
+}

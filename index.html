@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kalkulator Resistor Warna Profesional 4, 5, dan 6 Gelang.">
+    <title>ResisDec Pro | Engineering Tool</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <i class="fas fa-microchip"></i> ResisDec <span>PRO</span>
+        </div>
+        <div class="tech-badge">Instrumentation Grade</div>
+    </nav>
+
+    <main class="container">
+        
+        <section class="display-area">
+            
+            <div class="result-box">
+                <span class="label">Resistance Value</span>
+                <h1 id="result-value">10 kΩ</h1>
+                <div class="details">
+                    <span id="result-tolerance">±5%</span>
+                    <span id="result-ppm" class="hidden"></span>
+                </div>
+            </div>
+
+            <div class="resistor-container">
+                <div class="wire left-wire"></div>
+                <div class="resistor-body">
+                    <div class="band band-1" id="b1"></div>
+                    <div class="band band-2" id="b2"></div>
+                    <div class="band band-3 hidden" id="b3"></div> <div class="band band-mul" id="bm"></div>
+                    <div class="gap"></div>
+                    <div class="band band-tol" id="bt"></div>
+                    <div class="band band-ppm hidden" id="bp"></div> </div>
+                <div class="wire right-wire"></div>
+            </div>
+
+        </section>
+
+        <section class="control-panel">
+            
+            <div class="mode-selector">
+                <button class="mode-btn active" onclick="setBands(4)">4 Bands</button>
+                <button class="mode-btn" onclick="setBands(5)">5 Bands</button>
+                <button class="mode-btn" onclick="setBands(6)">6 Bands</button>
+            </div>
+
+            <div class="color-grids">
+                
+                <div class="col-group">
+                    <label>Band 1</label>
+                    <div class="palette" id="p-b1"></div>
+                </div>
+
+                <div class="col-group">
+                    <label>Band 2</label>
+                    <div class="palette" id="p-b2"></div>
+                </div>
+
+                <div class="col-group hidden" id="group-b3">
+                    <label>Band 3</label>
+                    <div class="palette" id="p-b3"></div>
+                </div>
+
+                <div class="col-group">
+                    <label>Multiplier</label>
+                    <div class="palette" id="p-bm"></div>
+                </div>
+
+                <div class="col-group">
+                    <label>Tolerance</label>
+                    <div class="palette" id="p-bt"></div>
+                </div>
+
+                <div class="col-group hidden" id="group-bp">
+                    <label>PPM / Temp</label>
+                    <div class="palette" id="p-bp"></div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Engineered by WFR </p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
